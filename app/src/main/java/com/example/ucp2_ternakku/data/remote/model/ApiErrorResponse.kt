@@ -1,0 +1,12 @@
+package com.example.ucp2_ternakku.data.remote.model
+
+data class ApiErrorResponse(
+    val success: Boolean? = null,
+    val message: String? = null,
+    val errors: List<ValidationFieldError>? = null
+)
+
+data class ValidationFieldError(
+    val msg: String? = null,
+    val path: String? = null
+)
