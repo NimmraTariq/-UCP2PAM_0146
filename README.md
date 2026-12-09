@@ -55,10 +55,16 @@ app/src/main/java/com/example/ucp2_ternakku/
    ```
    Backend berjalan pada `http://0.0.0.0:3000`.
 
-### 2. Konfigurasi Base URL Android
-Base URL diatur di satu tempat pada `app/build.gradle.kts` (`buildConfigField("String", "BASE_URL", ...)`):
-- **Android Emulator**: `"http://10.0.2.2:3000/"` (default)
-- **Perangkat Fisik (HP)**: ubah ke IP LAN laptop dalam jaringan Wi-Fi yang sama, misal `"http://10.69.3.215:3000/"`, lalu Sync & Run ulang.
+### 2. Konfigurasi Base URL & ADB Reverse (Perangkat Fisik)
+Base URL diatur di satu tempat pada `app/build.gradle.kts` (`buildConfigField("String", "BASE_URL", "\"http://localhost:3000/\"")`).
+
+Untuk menjalankan pada HP Android via kabel USB (tanpa IP LAN):
+```bash
+adb devices
+adb reverse tcp:3000 tcp:3000
+adb reverse --list
+```
+*(Ulangi `adb reverse tcp:3000 tcp:3000` jika kabel USB dilepas atau server adb di-restart.)*
 
 ### 3. Akun Uji Coba (Test Login)
 - **Email**: `admin@ternakku.com`
