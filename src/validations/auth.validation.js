@@ -4,13 +4,29 @@ exports.register = [
   body('username')
     .trim()
     .notEmpty().withMessage('Username wajib diisi')
-    .isLength({ min: 3 }).withMessage('Username minimal 3 karakter')
+    .isLength({ min: 3, max: 50 }).withMessage('Username minimal 3 karakter dan maksimal 50 karakter')
     .custom((value) => {
       if (/\s/.test(value)) {
         throw new Error('Username tidak boleh mengandung spasi');
       }
       return true;
     }),
-  body('email').isEmail().withMessage('Format email salah').normalizeEmail(),
-  body('password').isLength({ min: 8 }).withMessage('Password minimal 8 karakter'),
+  body('email')
+    .trim()
+    .notEmpty().withMessage('Email wajib diisi')
+    .isEmail().withMessage('Format email salah')
+    .normalizeEmail(),
+  body('password')
+    .notEmpty().withMessage('Password wajib diisi')
+    .isLength({ min: 8 }).withMessage('Password minimal 8 karakter'),
+];
+
+exports.login = [
+  body('email')
+    .trim()
+    .notEmpty().withMessage('Email wajib diisi')
+    .isEmail().withMessage('Format email salah')
+    .normalizeEmail(),
+  body('password')
+    .notEmpty().withMessage('Password wajib diisi'),
 ];
