@@ -45,6 +45,16 @@ RESTful API untuk sistem manajemen peternakan **TernakKU** menggunakan Node.js, 
 
 ## Dokumentasi Pengujian API (Postman)
 
-### Login (`POST /api/v1/auth/login`)
-![Postman Login API Test](docs/postman-login.png)
+### Create Data (`POST /api/v1/hewan`)
+![Postman POST API Test](docs/postman-post.png)
+
+### Read Data (`GET /api/v1/hewan`)
+![Postman GET API Test](docs/postman-get.png)
+
+### Update Data (`PUT /api/v1/hewan/:id`)
+![Postman PUT API Test](docs/postman-put.png)
+
+### Delete Data (`DELETE /api/v1/hewan/:id`)
+![Postman DELETE API Test](docs/postman-delete.png)
+
 
