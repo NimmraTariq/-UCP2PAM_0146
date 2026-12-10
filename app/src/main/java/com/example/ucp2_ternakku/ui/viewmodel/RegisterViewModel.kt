@@ -80,10 +80,12 @@ class RegisterViewModel(
         val trimmedUsername = current.username.trim()
         val trimmedEmail = current.email.trim()
 
+        val usernameRegex = Regex("^[a-zA-Z0-9]+$")
         val usernameError = when {
             trimmedUsername.isBlank() -> "Username wajib diisi"
             trimmedUsername.length < 3 -> "Username minimal 3 karakter"
             trimmedUsername.any { it.isWhitespace() } -> "Username tidak boleh mengandung spasi"
+            !usernameRegex.matches(trimmedUsername) -> "Username tidak boleh mengandung simbol atau karakter khusus"
             else -> null
         }
 

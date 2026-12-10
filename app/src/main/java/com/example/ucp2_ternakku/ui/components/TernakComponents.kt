@@ -37,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,8 +65,10 @@ import com.example.ucp2_ternakku.ui.theme.StatusAvailableText
 import com.example.ucp2_ternakku.ui.theme.StatusSoldBg
 import com.example.ucp2_ternakku.ui.theme.StatusSoldText
 import com.example.ucp2_ternakku.ui.viewmodel.HewanFormState
+import com.example.ucp2_ternakku.ui.viewmodel.HewanFormValidator
 import com.example.ucp2_ternakku.util.FormatUtils
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -433,7 +436,39 @@ fun HewanFormFields(
     }
 
     if (showDatePicker) {
-        val datePickerState = rememberDatePickerState()
+        val localToday = remember { Calendar.getInstance() }
+        val currentYear = localToday.get(Calendar.YEAR)
+        val minDateUtcMillis = remember {
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                set(HewanFormValidator.MIN_BIRTH_YEAR, Calendar.JANUARY, 1, 0, 0, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+        }
+        val maxDateUtcMillis = remember {
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                set(
+                    localToday.get(Calendar.YEAR),
+                    localToday.get(Calendar.MONTH),
+                    localToday.get(Calendar.DAY_OF_MONTH),
+                    23,
+                    59,
+                    59
+                )
+                set(Calendar.MILLISECOND, 999)
+            }.timeInMillis
+        }
+        val datePickerState = rememberDatePickerState(
+            yearRange = HewanFormValidator.MIN_BIRTH_YEAR..currentYear,
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return utcTimeMillis in minDateUtcMillis..maxDateUtcMillis
+                }
+
+                override fun isSelectableYear(year: Int): Boolean {
+                    return year in HewanFormValidator.MIN_BIRTH_YEAR..currentYear
+                }
+            }
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
