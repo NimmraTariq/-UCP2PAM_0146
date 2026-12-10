@@ -42,3 +42,9 @@ RESTful API untuk sistem manajemen peternakan **TernakKU** menggunakan Node.js, 
 | POST | `/api/v1/hewan` | Bearer JWT | Tambah data hewan baru |
 | PUT | `/api/v1/hewan/:id` | Bearer JWT | Perbarui data hewan |
 | DELETE | `/api/v1/hewan/:id` | Bearer JWT | Hapus data hewan |
+
+## Dokumentasi Pengujian API (Postman)
+
+### Login (`POST /api/v1/auth/login`)
+![Postman Login API Test](docs/postman-login.png)
+
